@@ -1,0 +1,14 @@
+# Simulator: Icarus Verilog 12.0 ; run on 2026-12-01 in a Linux workspace (re-run on your own machine to confirm).
+# Run from repo root:
+#   python3 scripts/gen_q15_images.py
+#   iverilog -g2012 -o top <same file list as the 5-image log> tb/top/tb_nn_inference_top.sv && vvp top +ALL
+# Scope: all 2,115 images; every intermediate value (hidden sums, Q4.12 pre-activations, sigmoid, scores, prediction) compared with expected_inference_all_2115.csv.
+# Not covered: score tie (score0 == score1) never occurs in this dataset; sigmoid saturation is covered only by the exhaustive sigmoid test.
+# Simulation only: no synthesis or timing result implied.
+PASS: image 500 (pred=0)
+PASS: image 1000 (pred=1)
+PASS: image 1500 (pred=1)
+PASS: image 2000 (pred=1)
+PASS: asynchronous reset
+ALL NN INFERENCE TOP TESTS PASSED (2115 images)
+tb/top/tb_nn_inference_top.sv:148: $finish called at 16962361000 (1ps)

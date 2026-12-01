@@ -6,15 +6,18 @@
 // pre-activations, sigmoid outputs, output scores, prediction) with the
 // row of expected_inference_all_2115.csv. Run from the repository root.
 //
-// Day 3 uses the five images that have per-image hex files. Day 4 extends
-// IMG_LIST coverage to all 2,115 images.
+// Default run: the five images that have committed per-image hex files.
+// With +ALL (vvp top +ALL) all 2,115 images are run; see scripts/gen_q15_images.py.
 
 module tb_nn_inference_top;
 
     localparam string CSV_FILE = "data/test_vectors/q15_baseline/expected_inference_all_2115.csv";
     localparam int    NIMG_TOTAL = 2115;
-    localparam int    N_SEL = 5;
-    int IMG_LIST [0:N_SEL-1];
+    // Default: the 5 committed images. With +ALL, every image 1..2115 is run from
+    // build/q15_images (create it with: python3 scripts/gen_q15_images.py).
+    int n_sel = 5;
+    int IMG_LIST [];
+    string img_dir = "data/test_vectors/q15_baseline";
 
     logic clk = 0;
     always #5 clk = ~clk;
@@ -57,7 +60,7 @@ module tb_nn_inference_top;
     task automatic run_image(input int n);
         int pulses_before;
         begin
-            path = $sformatf("data/test_vectors/q15_baseline/image_%04d_q15.hex", n);
+            path = $sformatf("%s/image_%04d_q15.hex", img_dir, n);
             $readmemh(path, dut.u_hidden.u_image_rom.mem);
             pulses_before = done_pulses;
 
@@ -96,7 +99,15 @@ module tb_nn_inference_top;
     endtask
 
     initial begin
-        IMG_LIST[0] = 1; IMG_LIST[1] = 2; IMG_LIST[2] = 3; IMG_LIST[3] = 4; IMG_LIST[4] = 925;
+        if ($test$plusargs("ALL")) begin
+            n_sel = NIMG_TOTAL;
+            img_dir = "build/q15_images";
+            IMG_LIST = new[n_sel];
+            for (int k = 0; k < n_sel; k++) IMG_LIST[k] = k + 1;
+        end else begin
+            IMG_LIST = new[5];
+            IMG_LIST[0] = 1; IMG_LIST[1] = 2; IMG_LIST[2] = 3; IMG_LIST[3] = 4; IMG_LIST[4] = 925;
+        end
         fd = $fopen(CSV_FILE, "r");
         if (fd == 0) begin $display("FAIL: cannot open %s", CSV_FILE); $finish; end
         rc = $fgets(header, fd);
@@ -119,9 +130,11 @@ module tb_nn_inference_top;
         reset_n = 1;
         repeat (2) @(negedge clk);
 
-        for (i_s = 0; i_s < N_SEL; i_s++) begin
+        for (i_s = 0; i_s < n_sel; i_s++) begin
             run_image(IMG_LIST[i_s]);
-            if (errors == 0) $display("PASS: image %0d (pred=%0d)", IMG_LIST[i_s], e_pr[IMG_LIST[i_s]]);
+            if (errors == 0 && (n_sel <= 5 || IMG_LIST[i_s] % 500 == 0))
+                $display("PASS: image %0d (pred=%0d)", IMG_LIST[i_s], e_pr[IMG_LIST[i_s]]);
+            if (errors > 20) begin $display("FAIL: too many errors, stopping"); $finish; end
         end
 
         // Asynchronous reset clears the result registers.
@@ -130,13 +143,13 @@ module tb_nn_inference_top;
             fail("asynchronous reset did not clear results");
         else $display("PASS: asynchronous reset");
 
-        if (errors == 0) $display("ALL NN INFERENCE TOP TESTS PASSED (%0d images)", N_SEL);
+        if (errors == 0) $display("ALL NN INFERENCE TOP TESTS PASSED (%0d images)", n_sel);
         else             $display("FAIL: %0d errors", errors);
         $finish;
     end
 
     initial begin
-        #50000000;
+        #400000000;
         $display("FAIL: global watchdog");
         $finish;
     end
