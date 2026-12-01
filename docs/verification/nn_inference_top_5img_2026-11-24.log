@@ -1,0 +1,14 @@
+# Simulator: Icarus Verilog version 12.0 (stable) ()
+# Run from repo root:
+#   iverilog -g2012 -o top rtl/mac/multiplier_q15.v rtl/mac/mac_q15.v rtl/pe/pe_output_stationary.v rtl/pe/two_pe_array.v rtl/memory/rom_q15_sync.v rtl/control/hidden_layer_controller.v rtl/hidden/hidden_layer_rom_top.v rtl/activation/q30_to_q412.v rtl/activation/sigmoid_lut32.v rtl/output/output_layer_q15.v rtl/top/nn_inference_top.v tb/top/tb_nn_inference_top.sv && vvp top
+# Scope: 5 images with per-image hex files (1, 2, 3, 4, 925); every intermediate value compared with expected_inference_all_2115.csv.
+# Note: no image in the 2,115-image dataset reaches sigmoid saturation (max |pre| = 23088 < 24576); saturation is covered by the exhaustive sigmoid test only.
+# Simulation only: no synthesis or timing result implied.
+PASS: image 1 (pred=1)
+PASS: image 2 (pred=0)
+PASS: image 3 (pred=1)
+PASS: image 4 (pred=0)
+PASS: image 925 (pred=1)
+PASS: asynchronous reset
+ALL NN INFERENCE TOP TESTS PASSED (5 images)
+tb/top/tb_nn_inference_top.sv:135: $finish called at 40161000 (1ps)
