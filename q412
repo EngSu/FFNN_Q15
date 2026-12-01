@@ -1,0 +1,280 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2009.vpi";
+S_0x141e08610 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x141e071d0 .scope module, "tb_q30_to_q412" "tb_q30_to_q412" 3 11;
+ .timescale -9 -12;
+P_0x600003121a80 .param/str "CSV_FILE" 1 3 14, "data/test_vectors/q15_baseline/expected_inference_all_2115.csv";
+P_0x600003121ac0 .param/str "VEC_FILE" 1 3 13, "data/test_vectors/q412_converter/q30_to_q412_vectors.txt";
+v0x600002d25200_0 .var/2s "a0", 31 0;
+v0x600002d25290_0 .var/2s "a1", 31 0;
+v0x600002d25320_0 .var/s "acc", 63 0;
+v0x600002d253b0_0 .var/2s "checks", 31 0;
+v0x600002d25440_0 .var/2s "errors", 31 0;
+v0x600002d254d0_0 .var/2s "fd", 31 0;
+v0x600002d25560_0 .var "header", 2047 0;
+v0x600002d255f0_0 .var/2s "img", 31 0;
+v0x600002d25680_0 .var/2s "lc0", 63 0;
+v0x600002d25710_0 .var/2s "lc1", 63 0;
+v0x600002d257a0_0 .var/2s "ls0", 63 0;
+v0x600002d25830_0 .var/2s "ls1", 63 0;
+v0x600002d258c0_0 .var/2s "n_img", 31 0;
+v0x600002d25950_0 .var/2s "n_vec", 31 0;
+v0x600002d259e0_0 .var/2s "p0", 31 0;
+v0x600002d25a70_0 .var/2s "p1", 31 0;
+v0x600002d25b00_0 .var/2s "pred", 31 0;
+v0x600002d25b90_0 .net/s "q412", 15 0, L_0x600002e24a00;  1 drivers
+v0x600002d25c20_0 .var/2s "rc", 31 0;
+v0x600002d25cb0_0 .var "v_acc", 63 0;
+v0x600002d25d40_0 .var "v_exp", 15 0;
+S_0x141f04440 .scope autotask, "check" "check" 3 24, 3 24 0, S_0x141e071d0;
+ .timescale -9 -12;
+v0x600002d24000_0 .var/s "a", 63 0;
+v0x600002d24090_0 .var/s "exp", 15 0;
+v0x600002d24120_0 .var/str "tag";
+TD_tb_q30_to_q412.check ;
+    %load/vec4 v0x600002d24000_0;
+    %store/vec4 v0x600002d25320_0, 0, 64;
+    %delay 1000, 0;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x600002d253b0_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %cast2;
+    %store/vec4 v0x600002d253b0_0, 0, 32;
+    %load/vec4 v0x600002d25b90_0;
+    %load/vec4 v0x600002d24090_0;
+    %cmp/ne;
+    %jmp/0xz  T_0.0, 6;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x600002d25440_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %cast2;
+    %store/vec4 v0x600002d25440_0, 0, 32;
+    %load/vec4 v0x600002d25440_0;
+    %cmpi/s 20, 0, 32;
+    %flag_or 5, 4;
+    %jmp/0xz  T_0.2, 5;
+    %vpi_call/w 3 31 "$display", "FAIL [%s] acc=%0d got=%0d exp=%0d", v0x600002d24120_0, v0x600002d24000_0, v0x600002d25b90_0, v0x600002d24090_0 {0 0 0};
+T_0.2 ;
+T_0.0 ;
+    %end;
+S_0x141f045b0 .scope module, "dut" "q30_to_q412" 3 19, 4 15 0, S_0x141e071d0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 64 "acc_q30";
+    .port_info 1 /OUTPUT 16 "q412";
+P_0x600002a24000 .param/l "HALF" 1 4 22, C4<100000000000000000>;
+P_0x600002a24040 .param/l "SAT_MAX" 1 4 20, +C4<000000000000000000000000000000000111111111111111>;
+P_0x600002a24080 .param/l "SAT_MIN" 1 4 21, +C4<111111111111111111111111111111111000000000000000>;
+L_0x600003424150 .functor AND 1, L_0x600002e24320, L_0x600002e243c0, C4<1>, C4<1>;
+L_0x6000034241c0 .functor OR 1, L_0x600002e24280, L_0x600003424150, C4<0>, C4<0>;
+v0x600002d241b0_0 .net *"_ivl_0", 63 0, L_0x600002e240a0;  1 drivers
+v0x600002d24240_0 .net *"_ivl_10", 0 0, L_0x600002e24280;  1 drivers
+L_0x138050058 .functor BUFT 1, C4<100000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x600002d242d0_0 .net/2u *"_ivl_12", 17 0, L_0x138050058;  1 drivers
+v0x600002d24360_0 .net *"_ivl_14", 0 0, L_0x600002e24320;  1 drivers
+v0x600002d243f0_0 .net *"_ivl_17", 0 0, L_0x600002e243c0;  1 drivers
+v0x600002d24480_0 .net *"_ivl_19", 0 0, L_0x600003424150;  1 drivers
+v0x600002d24510_0 .net *"_ivl_2", 45 0, L_0x600002e24000;  1 drivers
+v0x600002d245a0_0 .net *"_ivl_23", 0 0, L_0x600002e24460;  1 drivers
+v0x600002d24630_0 .net *"_ivl_25", 1 0, L_0x600002e24500;  1 drivers
+v0x600002d246c0_0 .net *"_ivl_26", 47 0, L_0x600002e245a0;  1 drivers
+v0x600002d24750_0 .net *"_ivl_28", 47 0, L_0x600002e245a0;  alias, 1 drivers
+L_0x1380500a0 .functor BUFT 1, C4<000000000000000000000000000000000000000000000001>, C4<0>, C4<0>, C4<0>;
+v0x600002d247e0_0 .net/2s *"_ivl_29", 47 0, L_0x1380500a0;  1 drivers
+L_0x1380500e8 .functor BUFT 1, C4<000000000000000000000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x600002d24870_0 .net/2s *"_ivl_31", 47 0, L_0x1380500e8;  1 drivers
+v0x600002d24900_0 .net *"_ivl_33", 47 0, L_0x600002e24640;  1 drivers
+L_0x138050130 .functor BUFT 1, C4<000000000000000000000000000000000111111111111111>, C4<0>, C4<0>, C4<0>;
+v0x600002d24990_0 .net/2s *"_ivl_37", 47 0, L_0x138050130;  1 drivers
+v0x600002d24a20_0 .net *"_ivl_39", 0 0, L_0x600002e24780;  1 drivers
+L_0x138050178 .functor BUFT 1, C4<0111111111111111>, C4<0>, C4<0>, C4<0>;
+v0x600002d24ab0_0 .net/2u *"_ivl_41", 15 0, L_0x138050178;  1 drivers
+L_0x1380501c0 .functor BUFT 1, C4<111111111111111111111111111111111000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x600002d24b40_0 .net/2s *"_ivl_43", 47 0, L_0x1380501c0;  1 drivers
+v0x600002d24bd0_0 .net *"_ivl_45", 0 0, L_0x600002e24820;  1 drivers
+L_0x138050208 .functor BUFT 1, C4<1000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x600002d24c60_0 .net/2u *"_ivl_47", 15 0, L_0x138050208;  1 drivers
+v0x600002d24cf0_0 .net *"_ivl_50", 15 0, L_0x600002e248c0;  1 drivers
+v0x600002d24d80_0 .net *"_ivl_51", 15 0, L_0x600002e24960;  1 drivers
+L_0x138050010 .functor BUFT 1, C4<100000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x600002d24e10_0 .net/2u *"_ivl_8", 17 0, L_0x138050010;  1 drivers
+v0x600002d24ea0_0 .net/s "acc_q30", 63 0, v0x600002d25320_0;  1 drivers
+v0x600002d24f30_0 .net/s "q412", 15 0, L_0x600002e24a00;  alias, 1 drivers
+v0x600002d24fc0_0 .net/s "q_floor", 45 0, L_0x600002e24140;  1 drivers
+v0x600002d25050_0 .net/s "q_rounded", 47 0, L_0x600002e246e0;  1 drivers
+v0x600002d250e0_0 .net "rem", 17 0, L_0x600002e241e0;  1 drivers
+v0x600002d25170_0 .net "round_up", 0 0, L_0x6000034241c0;  1 drivers
+L_0x600002e24000 .part v0x600002d25320_0, 18, 46;
+L_0x600002e240a0 .extend/s 64, L_0x600002e24000;
+L_0x600002e24140 .part L_0x600002e240a0, 0, 46;
+L_0x600002e241e0 .part v0x600002d25320_0, 0, 18;
+L_0x600002e24280 .cmp/gt 18, L_0x600002e241e0, L_0x138050010;
+L_0x600002e24320 .cmp/eq 18, L_0x600002e241e0, L_0x138050058;
+L_0x600002e243c0 .part L_0x600002e24140, 0, 1;
+L_0x600002e24460 .part L_0x600002e24140, 45, 1;
+L_0x600002e24500 .repeat 2, 2, L_0x600002e24460;
+L_0x600002e245a0 .concat [ 46 2 0 0], L_0x600002e24140, L_0x600002e24500;
+L_0x600002e24640 .functor MUXZ 48, L_0x1380500e8, L_0x1380500a0, L_0x6000034241c0, C4<>;
+L_0x600002e246e0 .arith/sum 48, L_0x600002e245a0, L_0x600002e24640;
+L_0x600002e24780 .cmp/gt.s 48, L_0x600002e246e0, L_0x138050130;
+L_0x600002e24820 .cmp/gt.s 48, L_0x1380501c0, L_0x600002e246e0;
+L_0x600002e248c0 .part L_0x600002e246e0, 0, 16;
+L_0x600002e24960 .functor MUXZ 16, L_0x600002e248c0, L_0x138050208, L_0x600002e24820, C4<>;
+L_0x600002e24a00 .functor MUXZ 16, L_0x600002e24960, L_0x138050178, L_0x600002e24780, C4<>;
+    .scope S_0x141e071d0;
+T_1 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x600002d25440_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x600002d253b0_0, 0, 32;
+    %end;
+    .thread T_1, $init;
+    .scope S_0x141e071d0;
+T_2 ;
+    %vpi_func 3 44 "$fopen" 32, P_0x600003121ac0, "r" {0 0 0};
+    %cast2;
+    %store/vec4 v0x600002d254d0_0, 0, 32;
+    %load/vec4 v0x600002d254d0_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_2.0, 4;
+    %vpi_call/w 3 45 "$display", "FAIL: cannot open %s", P_0x600003121ac0 {0 0 0};
+    %vpi_call/w 3 45 "$finish" {0 0 0};
+T_2.0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x600002d25950_0, 0, 32;
+T_2.2 ;
+    %vpi_func 3 47 "$feof" 32, v0x600002d254d0_0 {0 0 0};
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz T_2.3, 8;
+    %vpi_func 3 48 "$fscanf" 32, v0x600002d254d0_0, "%h %h\012", v0x600002d25cb0_0, v0x600002d25d40_0 {0 0 0};
+    %cast2;
+    %store/vec4 v0x600002d25c20_0, 0, 32;
+    %load/vec4 v0x600002d25c20_0;
+    %cmpi/e 2, 0, 32;
+    %jmp/0xz  T_2.4, 4;
+    %alloc S_0x141f04440;
+    %load/vec4 v0x600002d25cb0_0;
+    %store/vec4 v0x600002d24000_0, 0, 64;
+    %load/vec4 v0x600002d25d40_0;
+    %store/vec4 v0x600002d24090_0, 0, 16;
+    %pushi/str "vec";
+    %store/str v0x600002d24120_0;
+    %fork TD_tb_q30_to_q412.check, S_0x141f04440;
+    %join;
+    %free S_0x141f04440;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x600002d25950_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %cast2;
+    %store/vec4 v0x600002d25950_0, 0, 32;
+T_2.4 ;
+    %jmp T_2.2;
+T_2.3 ;
+    %vpi_call/w 3 54 "$fclose", v0x600002d254d0_0 {0 0 0};
+    %vpi_call/w 3 55 "$display", "INFO: %0d C-generated vectors checked", v0x600002d25950_0 {0 0 0};
+    %vpi_func 3 58 "$fopen" 32, P_0x600003121a80, "r" {0 0 0};
+    %cast2;
+    %store/vec4 v0x600002d254d0_0, 0, 32;
+    %load/vec4 v0x600002d254d0_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_2.6, 4;
+    %vpi_call/w 3 59 "$display", "FAIL: cannot open %s", P_0x600003121a80 {0 0 0};
+    %vpi_call/w 3 59 "$finish" {0 0 0};
+T_2.6 ;
+    %vpi_func 3 60 "$fgets" 32, v0x600002d25560_0, v0x600002d254d0_0 {0 0 0};
+    %cast2;
+    %store/vec4 v0x600002d25c20_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x600002d258c0_0, 0, 32;
+T_2.8 ;
+    %vpi_func 3 62 "$feof" 32, v0x600002d254d0_0 {0 0 0};
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz T_2.9, 8;
+    %vpi_func 3 63 "$fscanf" 32, v0x600002d254d0_0, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\012", v0x600002d255f0_0, v0x600002d257a0_0, v0x600002d25830_0, v0x600002d259e0_0, v0x600002d25a70_0, v0x600002d25200_0, v0x600002d25290_0, v0x600002d25680_0, v0x600002d25710_0, v0x600002d25b00_0 {0 0 0};
+    %cast2;
+    %store/vec4 v0x600002d25c20_0, 0, 32;
+    %load/vec4 v0x600002d25c20_0;
+    %cmpi/e 10, 0, 32;
+    %jmp/0xz  T_2.10, 4;
+    %alloc S_0x141f04440;
+    %load/vec4 v0x600002d257a0_0;
+    %store/vec4 v0x600002d24000_0, 0, 64;
+    %load/vec4 v0x600002d259e0_0;
+    %parti/s 16, 0, 2;
+    %store/vec4 v0x600002d24090_0, 0, 16;
+    %pushi/str "csv0";
+    %store/str v0x600002d24120_0;
+    %fork TD_tb_q30_to_q412.check, S_0x141f04440;
+    %join;
+    %free S_0x141f04440;
+    %alloc S_0x141f04440;
+    %load/vec4 v0x600002d25830_0;
+    %store/vec4 v0x600002d24000_0, 0, 64;
+    %load/vec4 v0x600002d25a70_0;
+    %parti/s 16, 0, 2;
+    %store/vec4 v0x600002d24090_0, 0, 16;
+    %pushi/str "csv1";
+    %store/str v0x600002d24120_0;
+    %fork TD_tb_q30_to_q412.check, S_0x141f04440;
+    %join;
+    %free S_0x141f04440;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x600002d258c0_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %cast2;
+    %store/vec4 v0x600002d258c0_0, 0, 32;
+T_2.10 ;
+    %jmp T_2.8;
+T_2.9 ;
+    %vpi_call/w 3 71 "$fclose", v0x600002d254d0_0 {0 0 0};
+    %vpi_call/w 3 72 "$display", "INFO: %0d dataset images (2 hidden sums each) checked", v0x600002d258c0_0 {0 0 0};
+    %load/vec4 v0x600002d25950_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/1 T_2.14, 4;
+    %flag_mov 8, 4;
+    %load/vec4 v0x600002d258c0_0;
+    %cmpi/ne 2115, 0, 32;
+    %flag_or 4, 8;
+T_2.14;
+    %jmp/0xz  T_2.12, 4;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v0x600002d25440_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %cast2;
+    %store/vec4 v0x600002d25440_0, 0, 32;
+    %vpi_call/w 3 76 "$display", "FAIL: unexpected counts (vectors=%0d, images=%0d, expected 2115)", v0x600002d25950_0, v0x600002d258c0_0 {0 0 0};
+T_2.12 ;
+    %load/vec4 v0x600002d25440_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_2.15, 4;
+    %vpi_call/w 3 80 "$display", "PASS: %0d total checks, 0 mismatches", v0x600002d253b0_0 {0 0 0};
+    %vpi_call/w 3 81 "$display", "ALL Q30->Q4.12 CONVERTER TESTS PASSED" {0 0 0};
+    %jmp T_2.16;
+T_2.15 ;
+    %vpi_call/w 3 83 "$display", "FAIL: %0d mismatches in %0d checks", v0x600002d25440_0, v0x600002d253b0_0 {0 0 0};
+T_2.16 ;
+    %vpi_call/w 3 84 "$finish" {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "tb/activation/tb_q30_to_q412.sv";
+    "rtl/activation/q30_to_q412.v";

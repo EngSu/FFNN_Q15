@@ -333,7 +333,21 @@ test_golden_model:
 	$(SRC_DIR)/pe.c \
 	-o $(BIN_DIR)/test_golden_model $(LDFLAGS)
 
-
+test_range_analysis:
+	mkdir -p bin
+	gcc $(CFLAGS) \
+		tests/test_range_analysis.c \
+		src/nn_accelerator.c \
+		src/hidden_layer.c \
+		src/output_layer.c \
+		src/sigmoid.c \
+		src/softmax.c \
+		src/predictor.c \
+		src/data_loader.c \
+		src/systolic_array.c \
+		src/pe.c \
+		-o bin/test_range_analysis -lm
+		
 ###############################################################################
 # Run Individual Tests
 ###############################################################################
