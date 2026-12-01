@@ -1,0 +1,7 @@
+# Simulator: Icarus Verilog version 12.0 (stable) ()
+# Run from repo root: iverilog -g2012 -o sig rtl/activation/sigmoid_lut32.v tb/activation/tb_sigmoid_lut32.sv && vvp sig
+# Expected values: sigmoid_lut32_q15() via simulator/fixed_point/tests/export_sigmoid_lut32.c (RTL is generated from the same program)
+# Simulation only: no synthesis or timing result implied.
+PASS: 65536 inputs, all 65536 covered, 0 mismatches
+ALL SIGMOID LUT TESTS PASSED
+tb/activation/tb_sigmoid_lut32.sv:56: $finish called at 65541000 (1ps)

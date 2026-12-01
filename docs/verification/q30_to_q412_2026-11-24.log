@@ -1,0 +1,9 @@
+# Simulator: Icarus Verilog version 12.0 (stable) ()
+# Run from repo root: iverilog -g2012 -o q412 rtl/activation/q30_to_q412.v tb/activation/tb_q30_to_q412.sv && vvp q412
+# Source of vectors: simulator/fixed_point/tests/export_q412_vectors.c (calls q30_to_q412_rne)
+# Simulation only: no synthesis or timing result implied.
+INFO: 20156 C-generated vectors checked
+INFO: 2115 dataset images (2 hidden sums each) checked
+PASS: 24386 total checks, 0 mismatches
+ALL Q30->Q4.12 CONVERTER TESTS PASSED
+tb/activation/tb_q30_to_q412.sv:84: $finish called at 24386000 (1ps)
