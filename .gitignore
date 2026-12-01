@@ -8,3 +8,8 @@ bin/
 # Compiled binaries
 *.o
 *.out
+
+# Compiled simulation outputs (iverilog -o)
+/top
+/sig
+/q412
