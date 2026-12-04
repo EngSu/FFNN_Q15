@@ -1,4 +1,4 @@
-/* SystolicNN-Zynq: compare new integer inference with the existing LUT path
+/* FFNN_Q15: compare new integer inference with the existing LUT path
  * and previously validated floating-point nn_inference() path on 2115 images.
  * This test is not executable in isolation: link it with the user's repository.
  */
