@@ -1,5 +1,5 @@
 ###############################################################################
-# SystolicNN-Zynq
+# FFNN_Q15
 # Hardware Behavioral Simulator
 #
 # Build and verification system for the modular C reference simulator.
@@ -26,7 +26,7 @@ BIN_DIR   = bin
 # Main Simulator
 ###############################################################################
 
-TARGET = systolic_reference
+TARGET = ffnn_sim
 
 
 SRC = \
@@ -36,14 +36,14 @@ SRC = \
 	$(SRC_DIR)/activation_buffer.c \
 	$(SRC_DIR)/data_loader.c \
 	$(SRC_DIR)/pe.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/hidden_layer.c \
 	$(SRC_DIR)/sigmoid.c \
 	$(SRC_DIR)/output_layer.c \
 	$(SRC_DIR)/softmax.c \
 	$(SRC_DIR)/predictor.c \
 	$(SRC_DIR)/nn_accelerator.c \
-	$(SRC_DIR)/systolic_reference.c
+	$(SRC_DIR)/ffnn_sim.c
 
 
 OBJ = $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
@@ -84,7 +84,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	test_weight_memory \
 	test_activation_buffer \
 	test_pe \
-	test_systolic_array \
+	test_pe_array \
 	test_hidden_layer \
 	test_output_layer \
 	test_sigmoid \
@@ -166,18 +166,18 @@ test_pe:
 
 
 #----------------------------------------------------------------------
-# Systolic Array
+# PE Array
 #----------------------------------------------------------------------
 
-test_systolic_array:
+test_pe_array:
 
 	mkdir -p $(BIN_DIR)
 
 	$(CC) $(CFLAGS) \
-	$(TEST_DIR)/test_systolic_array.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(TEST_DIR)/test_pe_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/pe.c \
-	-o $(BIN_DIR)/test_systolic_array $(LDFLAGS)
+	-o $(BIN_DIR)/test_pe_array $(LDFLAGS)
 
 
 #----------------------------------------------------------------------
@@ -191,7 +191,7 @@ test_hidden_layer:
 	$(CC) $(CFLAGS) \
 	$(TEST_DIR)/test_hidden_layer_real.c \
 	$(SRC_DIR)/hidden_layer.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/pe.c \
 	$(SRC_DIR)/data_loader.c \
 	-o $(BIN_DIR)/test_hidden_layer $(LDFLAGS)
@@ -222,7 +222,7 @@ test_output_layer:
 	$(CC) $(CFLAGS) \
 	$(TEST_DIR)/test_output_layer.c \
 	$(SRC_DIR)/output_layer.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/pe.c \
 	-o $(BIN_DIR)/test_output_layer $(LDFLAGS)
 
@@ -286,7 +286,7 @@ test_full_inference:
 	$(SRC_DIR)/softmax.c \
 	$(SRC_DIR)/predictor.c \
 	$(SRC_DIR)/data_loader.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/pe.c \
 	-o $(BIN_DIR)/test_full_inference $(LDFLAGS)
 
@@ -311,7 +311,7 @@ test_golden_inference:
 	$(SRC_DIR)/softmax.c \
 	$(SRC_DIR)/predictor.c \
 	$(SRC_DIR)/data_loader.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/pe.c \
 	-o $(BIN_DIR)/test_golden_inference $(LDFLAGS)
 
@@ -329,7 +329,7 @@ test_golden_model:
 	$(SRC_DIR)/softmax.c \
 	$(SRC_DIR)/predictor.c \
 	$(SRC_DIR)/data_loader.c \
-	$(SRC_DIR)/systolic_array.c \
+	$(SRC_DIR)/pe_array.c \
 	$(SRC_DIR)/pe.c \
 	-o $(BIN_DIR)/test_golden_model $(LDFLAGS)
 
@@ -344,7 +344,7 @@ test_range_analysis:
 		src/softmax.c \
 		src/predictor.c \
 		src/data_loader.c \
-		src/systolic_array.c \
+		src/pe_array.c \
 		src/pe.c \
 		-o bin/test_range_analysis -lm
 		
@@ -358,7 +358,7 @@ test_range_analysis:
 	run_weight_memory \
 	run_activation_buffer \
 	run_pe \
-	run_systolic_array \
+	run_pe_array \
 	run_hidden_layer \
 	run_sigmoid \
 	run_output_layer \
@@ -394,9 +394,9 @@ run_pe: test_pe
 	./$(BIN_DIR)/test_pe
 
 
-run_systolic_array: test_systolic_array
+run_pe_array: test_pe_array
 
-	./$(BIN_DIR)/test_systolic_array
+	./$(BIN_DIR)/test_pe_array
 
 
 run_hidden_layer: test_hidden_layer
@@ -453,7 +453,7 @@ run_tests: \
 	test_weight_memory \
 	test_activation_buffer \
 	test_pe \
-	test_systolic_array \
+	test_pe_array \
 	test_hidden_layer \
 	test_sigmoid \
 	test_output_layer \
@@ -465,7 +465,7 @@ run_tests: \
 
 	@echo ""
 	@echo "=============================================="
-	@echo " SystolicNN-Zynq Regression Test"
+	@echo " FFNN_Q15 Regression Test"
 	@echo "=============================================="
 	@echo ""
 
@@ -479,7 +479,7 @@ run_tests: \
 
 	./$(BIN_DIR)/test_pe
 
-	./$(BIN_DIR)/test_systolic_array
+	./$(BIN_DIR)/test_pe_array
 
 	./$(BIN_DIR)/test_hidden_layer
 
@@ -528,7 +528,7 @@ help:
 
 	@echo ""
 	@echo "=============================================="
-	@echo " SystolicNN-Zynq Simulator"
+	@echo " FFNN_Q15 Simulator"
 	@echo "=============================================="
 	@echo ""
 	@echo "Build:"
@@ -536,7 +536,7 @@ help:
 	@echo "  make clean              Remove build files"
 	@echo ""
 	@echo "Run simulator:"
-	@echo "  ./systolic_reference"
+	@echo "  ./ffnn_sim"
 	@echo ""
 	@echo "Individual tests:"
 	@echo "  make run_clock"
@@ -544,7 +544,7 @@ help:
 	@echo "  make run_weight_memory"
 	@echo "  make run_activation_buffer"
 	@echo "  make run_pe"
-	@echo "  make run_systolic_array"
+	@echo "  make run_pe_array"
 	@echo "  make run_hidden_layer"
 	@echo "  make run_sigmoid"
 	@echo "  make run_output_layer"

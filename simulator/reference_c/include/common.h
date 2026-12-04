@@ -3,7 +3,7 @@
 
 /*==============================================================
  *
- * SystolicNN-Zynq
+ * FFNN_Q15
  *
  * Global Project Definitions
  *

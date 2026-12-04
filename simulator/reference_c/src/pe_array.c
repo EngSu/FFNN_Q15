@@ -1,7 +1,7 @@
-#include "systolic_array.h"
+#include "pe_array.h"
 
-void systolic_array_reset(
-    SystolicArray *array)
+void pe_array_reset(
+    PeArray *array)
 {
 
     for (int i = 0; i < NUM_PE; i++)
@@ -10,8 +10,8 @@ void systolic_array_reset(
     }
 }
 
-void systolic_array_load(
-    SystolicArray *array,
+void pe_array_load(
+    PeArray *array,
     int pe_index,
     nn_data_t input,
     nn_data_t weight)
@@ -30,8 +30,8 @@ void systolic_array_load(
     }
 }
 
-void systolic_array_tick(
-    SystolicArray *array)
+void pe_array_tick(
+    PeArray *array)
 {
 
     for (int i = 0; i < NUM_PE; i++)
@@ -44,8 +44,8 @@ void systolic_array_tick(
     }
 }
 
-nn_data_t systolic_array_get_output(
-    SystolicArray *array,
+nn_data_t pe_array_get_output(
+    PeArray *array,
     int pe_index)
 {
 

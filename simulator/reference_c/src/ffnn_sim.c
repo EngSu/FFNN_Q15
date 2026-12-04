@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "systolic_array.h"
+#include "pe_array.h"
 #include "clock.h"
 
 int main()
@@ -8,14 +8,14 @@ int main()
 
     printf("\n");
     printf("==============================\n");
-    printf(" SystolicNN-Zynq Simulator\n");
+    printf(" FFNN_Q15 Simulator\n");
     printf("==============================\n\n");
 
     /*
      * Create hardware blocks
      */
 
-    SystolicArray array;
+    PeArray array;
 
     Clock clock;
 
@@ -23,7 +23,7 @@ int main()
      * Reset hardware
      */
 
-    systolic_array_reset(&array);
+    pe_array_reset(&array);
 
     clock_reset(&clock);
 
@@ -40,13 +40,13 @@ int main()
      *
      */
 
-    systolic_array_load(
+    pe_array_load(
         &array,
         0,
         2.0,
         3.0);
 
-    systolic_array_load(
+    pe_array_load(
         &array,
         1,
         4.0,
@@ -56,7 +56,7 @@ int main()
      * One clock cycle
      */
 
-    systolic_array_tick(&array);
+    pe_array_tick(&array);
 
     clock_tick(&clock);
 
@@ -71,13 +71,13 @@ int main()
 
     printf(
         "PE0 output = %f\n",
-        systolic_array_get_output(
+        pe_array_get_output(
             &array,
             0));
 
     printf(
         "PE1 output = %f\n",
-        systolic_array_get_output(
+        pe_array_get_output(
             &array,
             1));
 

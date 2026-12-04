@@ -3,5 +3,5 @@ simulator/reference_c/build/
 *.o
 
 # Executables
-systolic_reference
+ffnn_sim
 test_*

@@ -3,7 +3,7 @@
 
 
 /*
- * SystolicNN-Zynq
+ * FFNN_Q15
  *
  * Shared data file locations
  *
