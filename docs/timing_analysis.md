@@ -4,6 +4,8 @@ FFNN_Q15 Timing Analysis
 
 FFNN_Q15 Timing Analysis
 
+FFNN_Q15 Timing Analysis
+
 # 1. Clock Assumption
 
 Target FPGA clock:
