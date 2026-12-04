@@ -4,9 +4,20 @@
 
 FFNN_Q15 is a 784 → 2 → 2 feed-forward network for two-class MNIST classification: a C reference model plus a complete Verilog RTL inference pipeline, verified in simulation against the C model. The target platform is the Zynq-7000 (ZedBoard). Formerly named SystolicNN-Zynq.
 
+Built as a hardware/software co-design exercise: a C golden model defines the fixed-point behaviour (formats, rounding, saturation, LUT indexing), and the Verilog RTL is verified bit-exactly against it on 2,115 MNIST images (labels 0 and 1), checking every intermediate value, not just the final class.
+
 **Status:** complete RTL inference, verified in simulation on all 2,115 images. Synthesis, timing, board bring-up, AXI and drivers are not done yet (see the table).
 
 ## Architecture
+
+```text
+image ROM ─┐
+           ├─> PE0 (acc0) ─> Q30→Q4.12 ─> sigmoid LUT ─┐
+weight ROM ┤                                            ├─> output layer ─> compare ─> class
+           └─> PE1 (acc1) ─> Q30→Q4.12 ─> sigmoid LUT ─┘
+```
+
+Both PEs receive the same input stream; each has its own weights and accumulator.
 
 - **Hidden layer:** two processing elements (one per hidden neuron), output-stationary: each PE keeps its own accumulator while the 784 inputs stream through. Each input and weight pair is read from a synchronous ROM, multiplied (signed Q1.15 × Q1.15 → 32-bit), and accumulated in a signed 64-bit register (30 fractional bits).
 - **Activation:** Q30 → Q4.12 (round-to-nearest-even, saturating), then a 32-entry sigmoid LUT (Q4.12 → Q1.15).
@@ -36,7 +47,7 @@ FFNN_Q15 is a 784 → 2 → 2 feed-forward network for two-class MNIST classific
 
 ## Verification
 
-C model (2,115 MNIST images): the integer model agrees with the floating-point reference on every prediction; the sigmoid LUT matches exhaustively over all 65,536 Q4.12 inputs. Agreement between models is not accuracy against the MNIST labels.
+C model (2,115 MNIST images): the integer model agrees with the floating-point reference on every prediction; the sigmoid LUT matches exhaustively over all 65,536 Q4.12 inputs. Agreement between models is not accuracy against the MNIST labels: against the labels the integer model makes 6 errors on 2,115 images (about 99.7% accuracy). This is a two-class task, far easier than 10-class MNIST.
 
 RTL (Icarus Verilog), against `expected_inference_all_2115.csv` from the C model:
 
@@ -46,16 +57,22 @@ RTL (Icarus Verilog), against `expected_inference_all_2115.csv` from the C model
 
 **Known gaps:** no image in this dataset produces equal scores, so the tie rule (score0 == score1 → class 0) is not exercised; a mutant that changes `>=` to `>` survives. No image reaches sigmoid saturation (covered only by the exhaustive LUT test). Results are simulation only: no timing closure or hardware behavior is implied.
 
+## Limitations
+
+- One image is baked into the ROM; there is no image loader yet.
+- Simulation only: no synthesis, timing or board result exists.
+- The tie rule and sigmoid saturation are not exercised through the full network (see Known gaps).
+
 ## Reproduce
 
 ```text
 python3 scripts/gen_q15_images.py          # writes build/q15_images (also re-checks the 5 committed files)
-iverilog -g2012 -o top rtl/mac/multiplier_q15.v rtl/mac/mac_q15.v rtl/pe/pe_output_stationary.v \
+iverilog -g2012 -o build/top rtl/mac/multiplier_q15.v rtl/mac/mac_q15.v rtl/pe/pe_output_stationary.v \
   rtl/pe/two_pe_array.v rtl/memory/rom_q15_sync.v rtl/control/hidden_layer_controller.v \
   rtl/hidden/hidden_layer_rom_top.v rtl/activation/q30_to_q412.v rtl/activation/sigmoid_lut32.v \
   rtl/output/output_layer_q15.v rtl/top/nn_inference_top.v tb/top/tb_nn_inference_top.sv
-vvp top            # 5 committed images
-vvp top +ALL       # all 2,115 images (about 12 s)
+vvp build/top      # 5 committed images
+vvp build/top +ALL # all 2,115 images (about 12 s)
 ```
 
 Run from the repository root. Logs are in `docs/verification/`.
