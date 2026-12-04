@@ -1,4 +1,6 @@
-SystolicNN-Zynq Timing Analysis
+> NOTE: analytical estimates assuming a 100 MHz clock. No synthesis or timing result has been measured yet. Measured numbers will come from scripts/vivado/build_top.tcl.
+
+FFNN_Q15 Timing Analysis
 
 # 1. Clock Assumption
 

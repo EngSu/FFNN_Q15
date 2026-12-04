@@ -1,4 +1,4 @@
-# SystolicNN-Zynq Memory Architecture
+# FFNN_Q15 Memory Architecture
 
 # 1. Overview
 
