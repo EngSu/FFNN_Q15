@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-// SystolicNN-Zynq
+// FFNN_Q15
 // Module: multiplier_q15
 // Description: Signed Q1.15 x Q1.15 multiplier
 // Product: 32-bit signed with 30 fractional bits

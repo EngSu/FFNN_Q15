@@ -1,5 +1,5 @@
 /*
- * SystolicNN-Zynq
+ * FFNN_Q15
  *
  * Independent floating-point golden model
  *

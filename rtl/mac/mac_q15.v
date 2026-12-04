@@ -1,7 +1,7 @@
 
 `timescale 1ns / 1ps
 
-// SystolicNN-Zynq
+// FFNN_Q15
 // Signed Q1.15 Multiply-Accumulate Unit
 //
 // Inputs:       signed 16-bit Q1.15

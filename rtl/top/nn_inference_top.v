@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-// SystolicNN-Zynq: complete 784-2-2 fixed-point inference (single image).
+// FFNN_Q15: complete 784-2-2 fixed-point inference (single image).
 //
 //   hidden layer (784 MACs/neuron, 64-bit Q30 accumulators)
 //     -> Q30 -> Q4.12 round-to-nearest-even + saturate   (q30_to_q412)
